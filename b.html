@@ -221,6 +221,13 @@
     .one .fw{width:min(110px,20vw)}
   }
 
+  .fanrow{position:absolute;left:0;right:0;bottom:8vh;text-align:center;
+    font-size:13px;letter-spacing:2px;color:rgba(225,210,255,.55);line-height:2;
+    opacity:0;animation:lineIn 1.2s ease 15.5s forwards;padding:0 6vw}
+  .fanrow b{color:#e6c9ff;font-weight:600}
+  .fanrow .join{display:inline-block;margin-top:8px;font-size:12px;
+    color:rgba(225,210,255,.4);border-bottom:1px dotted rgba(200,175,255,.35);padding-bottom:2px}
+
   .tapnote{position:fixed;right:20px;bottom:16px;z-index:7;font-size:11.5px;
     letter-spacing:2px;color:rgba(220,205,255,.22);pointer-events:none}
 </style>
@@ -292,6 +299,33 @@
 <div class="tapnote">点屏幕任意位置，有烟花</div>
 
 <script>
+
+/* 粉丝参数 */
+(function(){
+  var q=new URLSearchParams(location.search);
+  var n=q.get('n')||q.get('name');
+  var b=q.get('b')||q.get('birth');
+  var box=document.getElementById('fanrow');
+  if(!box) return;
+  var html='';
+  if(n){
+    var age='';
+    if(b){
+      var m=b.match(/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+      if(m){
+        var by=+m[1],bm=+m[2],bd=+m[3];
+        var now=new Date();
+        var a=now.getFullYear()-by;
+        if((now.getMonth()+1)<bm || ((now.getMonth()+1)==bm && now.getDate()<bd)) a--;
+        if(a>=0 && a<120) age='，'+a+' 岁';
+      }
+    }
+    html='<b>'+n.replace(/[<>]/g,'')+'</b> 也来了'+age+'<br>一起给马嘉祺过二十四岁';
+  }else{
+    html='想让自己的名字和生日也出现在这里？<div class="join">把名字、生日、照片发给月寻萌，就给你加上</div>';
+  }
+  box.innerHTML=html;
+})();
 
 /* 浮尘 */
 (function(){
