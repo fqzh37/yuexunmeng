@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月寻萌 · 左航</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:#05050a}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff}
+  #cv{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:1;display:block}
+
+  .act{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:5;
+    opacity:0;pointer-events:none;text-align:center}
+
+  /* ==== 幕1 ==== */
+  #act1{animation:actIn .8s ease .4s forwards, actOut .9s ease 7.2s forwards}
+  #act1 .line{opacity:0;transform:translateY(12px);font-size:25px;
+    letter-spacing:5px;color:#e8e8ef;line-height:1.9}
+  #l1{margin-top:33vh;animation:lineIn 1s ease .6s forwards}
+  #l2{margin-top:16px;animation:lineIn 1s ease 2.5s forwards}
+  #l3{margin-top:16px;animation:lineIn 1s ease 4.4s forwards}
+  @keyframes actIn{to{opacity:1}}
+  @keyframes actOut{to{opacity:0}}
+  @keyframes lineIn{to{opacity:1;transform:translateY(0)}}
+
+  /* ==== 幕2 双人 ==== */
+  #act2{animation:actIn .9s ease 8.0s forwards, actOut .9s ease 13.6s forwards}
+  .duo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+    display:flex;gap:56px}
+  .one{width:250px;text-align:center;opacity:0;transform:translateY(16px) scale(.94)}
+  .one.a{animation:oneIn 1.4s cubic-bezier(.2,.8,.2,1) 8.3s forwards}
+  .one.b{animation:oneIn 1.4s cubic-bezier(.2,.8,.2,1) 8.9s forwards}
+  @keyframes oneIn{to{opacity:1;transform:translateY(0) scale(1)}}
+  .one .fw{position:relative;width:220px;height:220px;margin:0 auto;cursor:pointer}
+  .one .halo{position:absolute;inset:-20px;border-radius:50%;filter:blur(13px);opacity:.55;
+    animation:spin 11s linear infinite}
+  .one.a .halo{background:conic-gradient(from 0deg,#ffb347,#ff6b9d,#8f7bff,#ffb347)}
+  .one.b .halo{background:conic-gradient(from 0deg,#4fc3ff,#8f7bff,#ff6b9d,#4fc3ff)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .one img{position:relative;width:220px;height:220px;border-radius:50%;
+    object-fit:cover;border:3px solid rgba(255,255,255,.9);
+    box-shadow:0 0 70px rgba(255,170,90,.35)}
+  .one .nmm{margin-top:22px;font-size:24px;letter-spacing:7px;font-weight:700;
+    background:linear-gradient(90deg,#ffd28a,#ff9ec4,#a99bff,#7fd8ff,#ffd28a);
+    background-size:300% 100%;-webkit-background-clip:text;background-clip:text;
+    color:transparent;animation:flow 6s linear infinite}
+  .one .ag{margin-top:8px;font-size:13px;letter-spacing:3px;color:rgba(255,255,255,.5)}
+  @keyframes flow{to{background-position:300% 0}}
+
+  /* ==== 幕3 年表 ==== */
+  #act3{animation:actIn .9s ease 14.2s forwards, actOut .9s ease 21.4s forwards}
+  .yrbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(660px,90vw);text-align:left}
+  .yr{display:flex;align-items:baseline;gap:14px;padding:5px 0;
+    font-size:14.5px;color:rgba(255,255,255,.4);opacity:0;transform:translateX(-12px)}
+  .yr .y{font-size:16px;font-weight:600;color:rgba(255,255,255,.7);
+    min-width:52px;letter-spacing:1px}
+  .yr.hi .y{color:#ffcf87}
+  .yr.hi{color:#ffe9c4}
+  .yr:nth-child(1){animation:yrIn .45s ease 14.5s forwards}
+  .yr:nth-child(2){animation:yrIn .45s ease 14.9s forwards}
+  .yr:nth-child(3){animation:yrIn .45s ease 15.3s forwards}
+  .yr:nth-child(4){animation:yrIn .45s ease 15.7s forwards}
+  .yr:nth-child(5){animation:yrIn .45s ease 16.1s forwards}
+  .yr:nth-child(6){animation:yrIn .45s ease 16.5s forwards}
+  .yr:nth-child(7){animation:yrIn .45s ease 16.9s forwards}
+  .yr:nth-child(8){animation:yrIn .5s ease 17.5s forwards}
+  @keyframes yrIn{to{opacity:1;transform:translateX(0)}}
+
+  /* ==== 幕4 蛋糕 ==== */
+  #act4{animation:actIn .9s ease 22.2s forwards;pointer-events:none}
+  #act4.on{pointer-events:auto}
+  .cw{position:absolute;left:50%;bottom:11vh;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center}
+  .candles{display:flex;gap:18px;margin-bottom:-6px;z-index:3}
+  .candle{position:relative;width:13px;height:60px;border-radius:4px;
+    background:linear-gradient(180deg,#ffe0a3,#e8a44f);cursor:pointer;transition:transform .2s}
+  .candle:hover{transform:translateY(-3px)}
+  .candle .flame{position:absolute;left:50%;top:-22px;transform:translateX(-50%);
+    width:13px;height:20px;border-radius:50% 50% 45% 45%;
+    background:radial-gradient(circle at 50% 72%,#fff8d0,#ffb62e 55%,rgba(255,120,0,0) 78%);
+    filter:blur(.6px);animation:flick .3s ease-in-out infinite alternate;
+    transition:opacity .35s,transform .35s}
+  @keyframes flick{from{transform:translateX(-50%) scale(1,1)}to{transform:translateX(-50%) scale(.9,1.12)}}
+  .candle.out .flame{opacity:0;transform:translateX(-50%) scale(.2,.2)}
+  .candle.out{cursor:default}
+  .candle .smoke{position:absolute;left:50%;top:-18px;width:7px;height:7px;
+    border-radius:50%;background:rgba(200,200,210,.45);opacity:0;filter:blur(3px)}
+  .candle.out .smoke{animation:smokeUp 2.2s ease-out forwards}
+  @keyframes smokeUp{0%{opacity:.55;transform:translate(-50%,0) scale(.7)}
+    100%{opacity:0;transform:translate(-50%,-70px) scale(2.1)}}
+  .cake{position:relative;width:250px;height:126px;border-radius:12px 12px 8px 8px;
+    background:linear-gradient(180deg,#ffd9e6 0%,#ffc4d8 26%,#f7b3cc 27%,#f7b3cc 46%,#ffe6d0 47%,#ffdcc2 100%);
+    box-shadow:0 22px 60px rgba(255,140,180,.28),inset 0 -14px 24px rgba(0,0,0,.08)}
+  .cake::before{content:"";position:absolute;left:0;right:0;top:-14px;height:30px;
+    background:radial-gradient(circle at 18px 14px,#fff 12px,transparent 13px) repeat-x;
+    background-size:36px 30px}
+  .cake .plate{position:absolute;left:-32px;right:-32px;bottom:-15px;height:16px;
+    border-radius:50%;background:rgba(255,255,255,.16);filter:blur(1px)}
+  .hint{position:absolute;left:50%;bottom:3.6vh;transform:translateX(-50%);
+    font-size:13.5px;letter-spacing:3px;color:rgba(255,255,255,.5);opacity:0;
+    animation:lineIn .8s ease 23.2s forwards}
+
+  /* ==== 其它 ==== */
+  .bless{position:fixed;left:50%;top:13%;transform:translate(-50%,10px);z-index:8;
+    font-size:19px;letter-spacing:3px;color:#ffe9c4;text-shadow:0 0 26px rgba(255,180,90,.6);
+    opacity:0;transition:opacity .8s,transform .8s;text-align:center;line-height:1.9;
+    pointer-events:none;white-space:pre-line}
+  .bless.on{opacity:1;transform:translate(-50%,0)}
+
+  .whisper{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.94);
+    z-index:12;padding:24px 32px;border-radius:14px;background:rgba(12,12,20,.94);
+    border:1px solid rgba(255,255,255,.14);font-size:16.5px;letter-spacing:2px;
+    line-height:2;color:#ffe9c4;opacity:0;pointer-events:none;
+    transition:opacity .6s,transform .6s;text-align:center;max-width:82vw}
+  .whisper.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+  .finale{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:9;display:none;
+    flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity 1.6s ease;
+    background:radial-gradient(circle at 50% 45%,rgba(60,30,80,.55),rgba(5,5,10,.95))}
+  .finale.on{display:flex;opacity:1;pointer-events:auto}
+  .finale .big{font-size:36px;letter-spacing:4px;font-weight:800;line-height:1.6;
+    background:linear-gradient(180deg,#fff,#ffc978);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .finale .sm{font-size:14px;letter-spacing:4px;color:rgba(255,255,255,.6);margin-top:20px}
+  .finale .again{margin-top:36px;font-size:13px;letter-spacing:3px;
+    color:rgba(255,255,255,.4);cursor:pointer;border:1px solid rgba(255,255,255,.16);
+    padding:9px 22px;border-radius:99px}
+  .finale .again:hover{color:#ffe9c4;border-color:rgba(255,220,150,.5)}
+
+  .tapnote{position:fixed;right:20px;bottom:16px;z-index:7;font-size:12px;
+    letter-spacing:2px;color:rgba(255,255,255,.24);pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div class="act on" id="act1">
+  <div class="line" id="l1">今天是两个人的日子</div>
+  <div class="line" id="l2">一个生在二〇〇六年的五一</div>
+  <div class="line" id="l3">一个生在二〇〇七年的三月七号</div>
+</div>
+
+<div class="act" id="act2">
+  <div class="duo">
+    <div class="one a">
+      <div class="fw" data-who="0"><div class="halo"></div><img src="left_sq.jpg" alt=""></div>
+      <div class="nmm">左航</div>
+      <div class="ag">20 岁 · 5 月 1 日</div>
+    </div>
+    <div class="one b">
+      <div class="fw" data-who="1"><div class="halo"></div><img src="photo_sq.jpg" alt=""></div>
+      <div class="nmm">月寻萌</div>
+      <div class="ag">19 岁 · 3 月 7 日</div>
+    </div>
+  </div>
+</div>
+
+<div class="act" id="act3">
+  <div class="yrbox">
+    <div class="yr"><span class="y">2006</span><span>五月一号，左航来了</span></div>
+    <div class="yr"><span class="y">2007</span><span>三月七号，月寻萌来了</span></div>
+    <div class="yr"><span class="y">2012</span><span>一起上学的年纪</span></div>
+    <div class="yr"><span class="y">2015</span><span>开始有自己的小秘密</span></div>
+    <div class="yr"><span class="y">2018</span><span>觉得世界变得很大</span></div>
+    <div class="yr"><span class="y">2021</span><span>有过难熬的一段时间</span></div>
+    <div class="yr"><span class="y">2024</span><span>都还在往前走</span></div>
+    <div class="yr hi"><span class="y">2026</span><span>一个二十，一个十九。都还在一起</span></div>
+  </div>
+</div>
+
+<div class="act" id="act4">
+  <div class="cw">
+    <div class="candles" id="candles"></div>
+    <div class="cake"><div class="plate"></div></div>
+  </div>
+  <div class="hint">点一下蜡烛</div>
+</div>
+
+<div class="bless" id="bless"></div>
+<div class="whisper" id="whisper"></div>
+
+<div class="finale" id="finale">
+  <div class="big">左航，月寻萌<br>生日快乐</div>
+  <div class="sm">往后每一年，也都一起过</div>
+  <div class="again" id="again">再放一次烟花</div>
+</div>
+
+<div class="tapnote">点屏幕任意位置，有烟花</div>
+
+<script>
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var W,H,dpr=window.devicePixelRatio||1,stars=[],parts=[],rockets=[];
+function resize(){
+  W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;
+  stars=[];
+  var n=Math.round(innerWidth*innerHeight/8200);
+  for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,
+    r:(Math.random()*1.25+.3)*dpr,a:Math.random(),s:Math.random()*.02+.004});
+}
+resize();window.addEventListener('resize',resize);
+
+var PAL=['#ffb347','#ff6b9d','#8f7bff','#4fc3ff','#ffe066','#ff8a65','#ffffff'];
+function explode(x,y){
+  var n=64+Math.floor(Math.random()*46);
+  var c1=PAL[Math.floor(Math.random()*PAL.length)],c2=PAL[Math.floor(Math.random()*PAL.length)];
+  for(var i=0;i<n;i++){
+    var a=Math.random()*6.2832,sp=(Math.random()*5.2+1)*dpr;
+    parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,
+      r:(Math.random()*2+1)*dpr,col:Math.random()>.5?c1:c2});
+  }
+}
+function launch(tx,ty){
+  rockets.push({x:tx,y:H+10*dpr,vx:(Math.random()-.5)*1.2*dpr,
+    vy:-Math.sqrt(Math.max(H-ty,140)*0.24)*dpr});
+}
+window.addEventListener('click',function(e){launch(e.clientX*dpr,e.clientY*dpr)},{passive:true});
+
+function fl(){
+  ctx.fillStyle='rgba(5,5,10,.22)';ctx.fillRect(0,0,W,H);
+  for(var i=0;i<stars.length;i++){
+    var p=stars[i];p.a+=p.s;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.2832);
+    ctx.fillStyle='rgba(255,255,255,'+(0.22+Math.sin(p.a)*0.34)+')';ctx.fill();
+  }
+  for(var r=rockets.length-1;r>=0;r--){
+    var rk=rockets[r];rk.x+=rk.vx;rk.y+=rk.vy;rk.vy+=0.12*dpr;
+    ctx.beginPath();ctx.arc(rk.x,rk.y,2.2*dpr,0,6.2832);
+    ctx.fillStyle='rgba(255,235,190,.95)';ctx.fill();
+    if(rk.vy>=-0.6*dpr){explode(rk.x,rk.y);rockets.splice(r,1);}
+  }
+  ctx.globalCompositeOperation='lighter';
+  for(var j=parts.length-1;j>=0;j--){
+    var q=parts[j];q.x+=q.vx;q.y+=q.vy;q.vy+=0.045*dpr;
+    q.vx*=0.991;q.vy*=0.991;q.life-=0.0072;
+    if(q.life<=0){parts.splice(j,1);continue;}
+    ctx.globalAlpha=Math.max(q.life,0)*0.95;ctx.fillStyle=q.col;
+    ctx.beginPath();ctx.arc(q.x,q.y,q.r*q.life,0,6.2832);ctx.fill();
+  }
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  requestAnimationFrame(fl);
+}
+fl();
+
+/* 蜡烛 */
+var words=['愿你今年顺一点','愿你想要的东西都到得了手',
+           '愿你们一直有话说','愿往后的生日还能一起过'];
+var box=document.getElementById('candles'),blown=0;
+for(var i=0;i<4;i++){(function(idx){
+  var d=document.createElement('div');d.className='candle';
+  d.innerHTML='<div class="flame"></div><div class="smoke"></div>';
+  d.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    if(d.classList.contains('out'))return;
+    d.classList.add('out');
+    var b=document.getElementById('bless');
+    b.textContent=words[idx];b.classList.add('on');
+    setTimeout(function(){b.classList.remove('on')},2600);
+    blown++;
+    if(blown>=4){
+      setTimeout(function(){
+        document.getElementById('finale').classList.add('on');
+        for(var t=0;t<6;t++)setTimeout(function(){launch(Math.random()*W,Math.random()*H*0.5)},t*240);
+      },900);
+    }
+  });
+  box.appendChild(d);
+})(i);}
+setTimeout(function(){document.getElementById('act4').classList.add('on')},22100);
+
+/* 照片彩蛋 */
+var taps={a:0,b:0},wh=document.getElementById('whisper');
+var lines={
+ 0:['左航','有人记得你的生日<br>也记得你不爱吃的东西'],
+ 1:['月寻萌','要是哪天累了<br>就想起今天有人给你放过烟花']
+};
+document.querySelectorAll('.fw').forEach(function(el){
+  el.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    var k=el.dataset.who;
+    taps[k]++;
+    if(taps[k]===3){
+      wh.innerHTML=lines[k][1];wh.classList.add('on');
+      setTimeout(function(){wh.classList.remove('on')},5000);
+      taps[k]=0;
+    }
+  });
+});
+
+document.getElementById('again').addEventListener('click',function(ev){
+  ev.stopPropagation();
+  for(var t=0;t<8;t++)setTimeout(function(){launch(Math.random()*W,Math.random()*H*0.55)},t*220);
+});
+</script>
+</body>
+</html>
