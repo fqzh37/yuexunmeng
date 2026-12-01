@@ -39,24 +39,24 @@
 
   /* 幕2：双人 */
   #act2{animation:actIn 1s ease 12.4s forwards, actOut 1s ease 18.6s forwards}
-  .duo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;gap:60px}
-  .one{width:250px;text-align:center;opacity:0;transform:translateY(18px) scale(.93)}
+  .duo{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:flex;gap:min(5vw,56px);justify-content:center;width:min(92vw,640px)}
+  .one{flex:1 1 0;min-width:0;max-width:250px;text-align:center;opacity:0;transform:translateY(18px) scale(.93)}
   .one.a{animation:oneIn 1.5s cubic-bezier(.2,.8,.2,1) 12.7s forwards}
   .one.b{animation:oneIn 1.5s cubic-bezier(.2,.8,.2,1) 13.4s forwards}
   @keyframes oneIn{to{opacity:1;transform:translateY(0) scale(1)}}
-  .one .fw{position:relative;width:222px;height:222px;margin:0 auto;cursor:pointer}
+  .one .fw{position:relative;width:min(222px,38vw);aspect-ratio:1/1;height:auto;margin:0 auto;cursor:pointer}
   .one .halo{position:absolute;inset:-22px;border-radius:50%;filter:blur(15px);opacity:.6;
     animation:spin 12s linear infinite}
   .one.a .halo{background:conic-gradient(from 0deg,#b79cff,#e6c9ff,#ffd0ec,#b79cff)}
   .one.b .halo{background:conic-gradient(from 0deg,#ffd0ec,#c9b3ff,#8fd8ff,#ffd0ec)}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .one img{position:relative;width:222px;height:222px;border-radius:50%;object-fit:cover;
+  .one img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;
     border:2.5px solid rgba(255,255,255,.88);box-shadow:0 0 80px rgba(160,120,255,.42)}
-  .one .nmm{margin-top:24px;font-size:24px;letter-spacing:8px;font-weight:700;
+  .one .nmm{margin-top:20px;font-size:min(24px,4.6vw);letter-spacing:min(8px,1.6vw);font-weight:700;
     background:linear-gradient(90deg,#e6c9ff,#b79cff,#ffd0ec,#e6c9ff);
     background-size:300% 100%;-webkit-background-clip:text;background-clip:text;
     color:transparent;animation:flow 7s linear infinite}
-  .one .ag{margin-top:9px;font-size:12.5px;letter-spacing:3px;color:rgba(220,205,255,.5)}
+  .one .ag{margin-top:8px;font-size:min(12.5px,3vw);letter-spacing:3px;color:rgba(220,205,255,.5)}
 
   /* 幕3：年表 */
   #act3{animation:actIn 1s ease 19.4s forwards, actOut 1s ease 27s forwards}
@@ -184,7 +184,7 @@
     <div class="yr"><span class="y">2020</span><span>有过难熬的日子</span></div>
     <div class="yr"><span class="y">2023</span><span>被人看见，也有人惦记</span></div>
     <div class="yr"><span class="y">2025</span><span>稳稳往前走</span></div>
-    <div class="yr hi"><span class="y">2026</span><span>一个二十四，一个十九。都还在</span></div>
+    <div class="yr hi"><span class="y">2026</span><span>今年二十四，月寻萌来陪你过</span></div>
   </div>
 </div>
 
@@ -202,9 +202,9 @@
 
 <div class="finale" id="finale">
   <div class="sym">☆.. .:* • ○☆.. .:* • ○☆</div>
-  <div class="big">马嘉祺 · 月寻萌<br>生日快乐</div>
+  <div class="big">马嘉祺<br>二十四岁生日快乐</div>
   <div class="sym">「以梦为马，祺赴前路」</div>
-  <div class="sm">一个十二月，一个三月，年年都过</div>
+  <div class="sm">月寻萌陪你一起过</div>
   <div class="again" id="again">再放一次烟花</div>
 </div>
 
