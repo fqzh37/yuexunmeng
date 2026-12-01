@@ -187,6 +187,40 @@
   /* 标题字距更松一点 */
   .act .line{letter-spacing:6px}
 
+
+  /* ===== 手机适配 ===== */
+  @media (max-width:680px){
+    .duo{flex-direction:column;gap:16px;top:50%;padding:0 6vw}
+    .one{max-width:100%}
+    .one .fw{width:min(132px,34vw)}
+    .one .nmm{margin-top:12px;font-size:19px;letter-spacing:4px;padding-bottom:8px}
+    .one .nmm::after{width:36px}
+    .one .ag{margin-top:6px;font-size:11px;letter-spacing:2px}
+    .fanline{font-size:13.5px;line-height:2.1;letter-spacing:1px}
+    .fanline.dim{font-size:11px;letter-spacing:2px}
+    .fanline.big{font-size:17px;letter-spacing:2px}
+    .yrbox{width:88vw;padding-left:18px}
+    .yr{font-size:12.5px;padding:4px 0;gap:10px}
+    .yr .y{font-size:13.5px;min-width:44px}
+    .cw{width:200px;bottom:16vh}
+    .cake{width:200px;height:100px}
+    .candles{gap:13px}
+    .candle{width:10px;height:48px}
+    .candle .flame{width:10px;height:16px;top:-17px}
+    .hint{font-size:11.5px;bottom:6vh}
+    .finale .big{font-size:26px;letter-spacing:2px}
+    .finale .sym{font-size:12px;letter-spacing:2px}
+    .finale .sm{font-size:12px;letter-spacing:2px}
+    .act .line{font-size:19px;letter-spacing:3px}
+    .act{padding-top:26vh}
+    .bless{font-size:15px;letter-spacing:1.5px}
+    .whisper{font-size:14px;padding:18px 22px}
+  }
+  @media (max-width:680px) and (orientation:landscape){
+    .duo{flex-direction:row;gap:14px}
+    .one .fw{width:min(110px,20vw)}
+  }
+
   .tapnote{position:fixed;right:20px;bottom:16px;z-index:7;font-size:11.5px;
     letter-spacing:2px;color:rgba(220,205,255,.22);pointer-events:none}
 </style>
