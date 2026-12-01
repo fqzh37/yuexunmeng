@@ -6,7 +6,7 @@
 <title>马嘉祺 · 月寻萌</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;overflow:hidden;background:#06040d}
+  html,body{height:100%;overflow:hidden;background:#06040d;position:fixed;width:100%}
   body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff}
   #cv{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:1;display:block}
 
@@ -39,7 +39,7 @@
 
   /* 幕2：双人 */
   #act2{animation:actIn 1s ease 12.4s forwards, actOut 1s ease 18.6s forwards}
-  .duo{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:flex;gap:min(5vw,56px);justify-content:center;width:min(92vw,640px)}
+  .duo{position:absolute;left:0;top:45%;transform:translateY(-50%);display:flex;gap:min(5vw,56px);justify-content:center;align-items:flex-start;width:100%;padding:0 4vw}
   .one{flex:1 1 0;min-width:0;max-width:250px;text-align:center;opacity:0;transform:translateY(18px) scale(.93)}
   .one.a{animation:oneIn 1.5s cubic-bezier(.2,.8,.2,1) 12.7s forwards}
   .one.b{animation:oneIn 1.5s cubic-bezier(.2,.8,.2,1) 13.4s forwards}
@@ -60,8 +60,8 @@
 
   /* 幕3：年表 */
   #act3{animation:actIn 1s ease 19.4s forwards, actOut 1s ease 27s forwards}
-  .yrbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    width:min(680px,90vw);text-align:left}
+  .yrbox{position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:min(680px,88vw);margin:0 auto;text-align:left;right:0}
   .yr{display:flex;align-items:baseline;gap:14px;padding:5px 0;font-size:14.5px;
     color:rgba(215,200,255,.4);opacity:0;transform:translateX(-12px)}
   .yr .y{font-size:16px;font-weight:600;color:rgba(230,215,255,.72);min-width:52px}
@@ -80,7 +80,7 @@
   /* 幕4：蛋糕 */
   #act4{animation:actIn 1s ease 27.8s forwards;pointer-events:none}
   #act4.on{pointer-events:auto}
-  .cw{position:absolute;left:50%;bottom:12vh;transform:translateX(-50%);
+  .cw{position:absolute;left:0;right:0;margin:0 auto;bottom:12vh;width:250px;
     display:flex;flex-direction:column;align-items:center}
   .candles{display:flex;gap:17px;margin-bottom:-6px;z-index:3}
   .candle{position:relative;width:12px;height:58px;border-radius:4px;
@@ -107,17 +107,17 @@
     background-size:36px 30px}
   .cake .plate{position:absolute;left:-32px;right:-32px;bottom:-15px;height:16px;
     border-radius:50%;background:rgba(255,255,255,.14);filter:blur(1px)}
-  .hint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);
+  .hint{position:absolute;left:0;right:0;bottom:4vh;text-align:center;
     font-size:13px;letter-spacing:3px;color:rgba(220,205,255,.5);opacity:0;
     animation:lineIn .8s ease 28.8s forwards}
 
   /* 通用 */
-  .bless{position:fixed;left:50%;top:13%;transform:translate(-50%,10px);z-index:8;
+  .bless{position:fixed;left:0;right:0;top:13%;text-align:center;z-index:8;
     font-size:18px;letter-spacing:3px;color:#efe2ff;
     text-shadow:0 0 26px rgba(170,130,255,.7);opacity:0;
     transition:opacity .8s,transform .8s;text-align:center;line-height:1.9;
     pointer-events:none;white-space:pre-line}
-  .bless.on{opacity:1;transform:translate(-50%,0)}
+  .bless.on{opacity:1}
 
   .whisper{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.94);
     z-index:12;padding:24px 32px;border-radius:14px;background:rgba(14,10,24,.95);
@@ -141,12 +141,59 @@
     padding:9px 22px;border-radius:99px}
   .finale .again:hover{color:#efe2ff;border-color:rgba(200,175,255,.5)}
 
+
+  /* ===== 精致化补强 ===== */
+  /* 金色细线分隔 */
+  .fanline.big{position:relative;padding:16px 0}
+  .fanline.big::before,.fanline.big::after{
+    content:"";position:absolute;left:50%;transform:translateX(-50%);
+    width:min(210px,42vw);height:1px;
+    background:linear-gradient(90deg,transparent,rgba(200,175,255,.65),transparent)}
+  .fanline.big::before{top:0}
+  .fanline.big::after{bottom:0}
+
+  /* 名字下细线 */
+  .one .nmm{position:relative;padding-bottom:12px}
+  .one .nmm::after{content:"";position:absolute;left:50%;bottom:0;
+    transform:translateX(-50%);width:52px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(200,175,255,.75),transparent)}
+
+  /* 年表镀金竖线 */
+  .yrbox{position:relative;padding-left:22px;margin:0 auto}
+  .yrbox::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;
+    background:linear-gradient(180deg,transparent,rgba(190,165,255,.5),rgba(255,208,236,.5),transparent)}
+  .yr{position:relative}
+  .yr::before{content:"";position:absolute;left:-19px;top:50%;width:5px;height:5px;
+    border-radius:50%;background:rgba(210,190,255,.5);transform:translateY(-50%)}
+  .yr.hi::before{background:#e6c9ff;box-shadow:0 0 10px 2px rgba(200,170,255,.8)}
+
+  /* 照片外一圈细金环 */
+  .one .fw::after{content:"";position:absolute;inset:-7px;border-radius:50%;
+    border:1px solid rgba(220,200,255,.28)}
+
+  /* 终章大标题加光晕 */
+  .finale .big{filter:drop-shadow(0 0 26px rgba(180,140,255,.5))}
+
+  /* 微光尘 */
+  .dust{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+  .dust i{position:absolute;width:2px;height:2px;border-radius:50%;
+    background:rgba(235,220,255,.75);animation:drift linear infinite}
+  @keyframes drift{
+    0%{transform:translateY(0) translateX(0);opacity:0}
+    12%{opacity:.85}
+    100%{transform:translateY(-110vh) translateX(26px);opacity:0}
+  }
+
+  /* 标题字距更松一点 */
+  .act .line{letter-spacing:6px}
+
   .tapnote{position:fixed;right:20px;bottom:16px;z-index:7;font-size:11.5px;
     letter-spacing:2px;color:rgba(220,205,255,.22);pointer-events:none}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
+<div class="dust" id="dust"></div>
 
 <!-- 幕1 应援文案 -->
 <div class="act" id="act1">
@@ -177,15 +224,15 @@
 
 <div class="act" id="act3">
   <div class="yrbox">
-    <div class="yr"><span class="y">2002</span><span>十二月十二号，马嘉祺来了</span></div>
-    <div class="yr"><span class="y">2007</span><span>三月七号，月寻萌来了</span></div>
-    <div class="yr"><span class="y">2013</span><span>都在各自的日子里长大</span></div>
-    <div class="yr"><span class="y">2017</span><span>都在自己的路上跑</span></div>
-    <div class="yr"><span class="y">2020</span><span>有过难熬的日子</span></div>
-    <div class="yr"><span class="y">2023</span><span>被人看见，也有人惦记</span></div>
-    <div class="yr"><span class="y">2025</span><span>稳稳往前走</span></div>
-    <div class="yr hi"><span class="y">2026</span><span>今年二十四，月寻萌来陪你过</span></div>
-  </div>
+    <div class="yr"><span class="y">2002</span><span>十二月十二号，重庆，出生</span></div>
+    <div class="yr"><span class="y">2017</span><span>进了公司当练习生</span></div>
+    <div class="yr"><span class="y">2019</span><span>随时代少年团出道</span></div>
+    <div class="yr"><span class="y">2020</span><span>《我们的歌》，更多人听见他</span></div>
+    <div class="yr"><span class="y">2021</span><span>考上中央戏剧学院音乐剧</span></div>
+    <div class="yr"><span class="y">2023</span><span>舞台上越来越稳</span></div>
+    <div class="yr"><span class="y">2025</span><span>一步一步往前走</span></div>
+    <div class="yr hi"><span class="y">2026</span><span>二十四岁，年年都有人陪</span></div>
+  </div></div>
 </div>
 
 <!-- 幕4 蛋糕 -->
@@ -211,6 +258,23 @@
 <div class="tapnote">点屏幕任意位置，有烟花</div>
 
 <script>
+
+/* 浮尘 */
+(function(){
+  var box=document.getElementById('dust');
+  for(var i=0;i<34;i++){
+    var d=document.createElement('i');
+    d.style.left=(Math.random()*100)+'vw';
+    d.style.bottom=(-10-Math.random()*30)+'vh';
+    d.style.animationDuration=(11+Math.random()*16)+'s';
+    d.style.animationDelay=(-Math.random()*20)+'s';
+    d.style.opacity=(0.25+Math.random()*0.55);
+    var sz=(Math.random()*2+1).toFixed(1);
+    d.style.width=sz+'px';d.style.height=sz+'px';
+    box.appendChild(d);
+  }
+})();
+
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 var W,H,dpr=window.devicePixelRatio||1,stars=[],parts=[],rockets=[];
 function resize(){
